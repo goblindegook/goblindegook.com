@@ -33,14 +33,14 @@ export function setupSearch(doc: Document, placement: 'main' | 'sidebar'): void 
             container,
             page: 5,
             placeholder: 'Search',
-            navigate: (terms) => window.location.replace(`/search/?q=${terms}`),
+            navigate: (terms) => window.location.replace(`/search/?q=${encodeURIComponent(terms)}`),
             renderResult: SidebarResult,
           }
         : {
             autofocus: true,
             defaultValue: parseQueryString().q,
             navigate: (terms) => {
-              window.history.pushState(null, '', `${window.location.pathname}?q=${terms}`)
+              window.history.pushState(null, '', `${window.location.pathname}?q=${encodeURIComponent(terms)}`)
             },
             renderResult: Result,
           },

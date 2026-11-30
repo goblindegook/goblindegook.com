@@ -132,6 +132,14 @@ test('Enter in main search updates the URL without replacing the search UI', asy
   expect(screen.getAllByRole('link')).toHaveLength(6)
 })
 
+test.each(['art & design', 'C#'])('Enter preserves the full search term %j in the URL', (terms) => {
+  setupSearch(document, 'main')
+  const searchbox = screen.getByRole<HTMLInputElement>('searchbox')
+  fireEvent.keyDown(searchbox, { key: 'Enter', target: { value: terms } })
+
+  expect(new URL(window.location.href).searchParams.get('q')).toBe(terms)
+})
+
 test.each(['main', 'sidebar'] as const)('leaves the document alone when the %s container is absent', (placement) => {
   document.body.innerHTML = '<p>Unrelated content</p>'
 
