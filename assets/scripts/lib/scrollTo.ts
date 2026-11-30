@@ -26,11 +26,11 @@ export function scrollTo(
 
     const progress = timestamp - start
 
-    document.documentElement.scrollTop = Math.ceil(offset + change * easing(progress / duration))
-
-    if (progress <= duration) {
+    if (progress < duration) {
+      document.documentElement.scrollTop = Math.ceil(offset + change * easing(progress / duration))
       window.requestAnimationFrame(animateScroll)
-    } else if (completion && typeof completion === 'function') {
+    } else {
+      document.documentElement.scrollTop = targetPosition
       completion()
     }
   }

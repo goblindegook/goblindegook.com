@@ -41,8 +41,13 @@ function targetIsValid(target: HTMLAnchorElement): boolean {
 }
 
 export function hashClickHandler(event: MouseEvent): void {
-  const anchor = event.target as HTMLAnchorElement
-  if (targetMatchesLocation(anchor, window.location) && targetIsValid(anchor)) {
+  const anchor = event.target instanceof Element ? event.target.closest('a') : null
+  if (
+    anchor instanceof HTMLAnchorElement &&
+    anchor.hash &&
+    targetMatchesLocation(anchor, window.location) &&
+    targetIsValid(anchor)
+  ) {
     event.preventDefault()
     scrollToTarget(anchor.hash, 0, () => {
       window.location.hash = anchor.hash
