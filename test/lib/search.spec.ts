@@ -2,7 +2,7 @@ import { SignatureSearch } from '@pacote/signature-search'
 import { HttpResponse, http } from 'msw'
 import { setupServer } from 'msw/node'
 import { stemmer } from 'stemmer'
-import { afterAll, afterEach, beforeAll, expect, test } from 'vitest'
+import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest'
 import { createSearch, type SearchResult } from '../../assets/scripts/lib/search'
 
 const articles: SearchResult[] = [
@@ -28,11 +28,22 @@ afterEach(() => server.resetHandlers())
 afterAll(() => server.close())
 
 test('empty queries return no results without needing the network', async () => {
-  server.use(http.get(indexUrl, () => HttpResponse.error()))
+  const downloadIndex = vi.fn(indexResponse)
+  server.use(http.get(indexUrl, downloadIndex))
   const search = createSearch()
 
   expect(await search()).toEqual([])
   expect(await search('   ')).toEqual([])
+  expect(downloadIndex).not.toHaveBeenCalled()
+})
+
+test('overlapping queries each find their own results on a cold index', async () => {
+  const search = createSearch()
+
+  const design = search('design')
+  const fiction = search('fiction')
+
+  expect(await Promise.all([design, fiction])).toEqual([[articles[0]], [articles[1]]])
 })
 
 test('finds indexed articles and returns their public summaries', async () => {

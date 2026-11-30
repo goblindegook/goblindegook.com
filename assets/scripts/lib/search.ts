@@ -42,9 +42,7 @@ export function createSearch() {
     const query = terms.trim()
     if (!query) return []
 
-    if (status === 'idle') {
-      await loadIndex()
-    }
+    await loadIndex()
 
     if (status !== 'ready') return []
 
