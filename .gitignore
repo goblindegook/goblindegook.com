@@ -22,3 +22,4 @@ node_modules/
 .playwright-cli/
 /coverage/
 /palace.yaml
+/PRODUCT.md
