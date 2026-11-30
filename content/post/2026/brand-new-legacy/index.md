@@ -74,15 +74,15 @@ In computing circles we frequently have to deal with something we call ‘legacy
 
 As with many of our terms of art, the definitions are as precise as they are varied. Often, when people talk about legacy systems, they mean something outdated, and therefore ‘bad’.
 
-But being outdated is not a convincing argument. A system does not have to rely on modern technology to work reliably and be amenable to change.[^stroustrup] Indeed, the reason for the staying power of legacy systems is that they work, and therefore have value, and their value is expensive to recreate.
+But being outdated is not a convincing argument. A system does not have to rely on modern technology to work reliably and be amenable to change.[^stroustrup] Indeed, the reason for the staying power of legacy systems is that they work, and therefore have value, and that this value is expensive to recreate.
 
 [^stroustrup]: [Bjarne Stroustrup says](https://www.stroustrup.com/bs_faq.html#legacy) that ‘legacy code’ is often used pejoratively by people promoting a replacement for commercial or political motives.
 
-A better way to think about these is as systems that are hard to maintain.
+A better way to think about them is as systems that are hard to maintain.
 
 In his book _Working Effectively with Legacy Code_, Michael Feathers points at the lack of automated tests as an indication that a codebase is legacy. The absence of tests in any complex codebase means that even a change made with the best of intentions can have unexpected, disastrous consequences. People tread carefully around it, and as a result progress is slow: fixes and features will take longer to land and the business might miss deadlines and opportunities because of it.
 
-This too is correct, but it leaves out the root causes of why a system is hard to maintain. While the absence of well-written tests undermines confidence[^confidence], their presence does not improve your understanding of why the product exists the way it does.
+This is correct, but it leaves out the root causes of why a system is hard to maintain. While the absence of well-written tests undermines confidence[^confidence], their presence does not improve your understanding of why the product exists the way it does.
 
 [^confidence]: As does the presence of bad tests.
 
